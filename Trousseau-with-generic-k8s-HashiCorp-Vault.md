@@ -6,7 +6,7 @@ Table of contents
   * [Shell Environment Variables](#shell-environment-variables)  
   * [Enable a Transit Engine](#enable-a-transit-engine)  
 * [Kubernetes](#kubernetes)
-  * [Vanilla k8s](#vanilla-k8s)  
+  * [Generic k8s](#generic-k8s)  
 * [Setup monitoring](#setup-monitoring)  
 
 # Installation with HashiCorp Vault
@@ -87,7 +87,7 @@ Success! Data written to: transit/keys/vault-kms-demo
 ```
 
 ## Kubernetes
-### vanilla k8s
+### Generic k8s
 **The following steps needs to be executed on every node part of the control plane; usually one master node in dev/test environment, 3 in production environment.**
 
 The Trousseau KMS Vault provider plugin needs to be set as a Pod starting along with the kube-apimanager.  
