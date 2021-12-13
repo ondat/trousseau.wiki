@@ -223,7 +223,7 @@ systemctl enable --now rke2-server.service
 
 ### Setup trousseau with the fresh control plane
 
-* modify on every node of the control plane the file ```/etc/rancher/rke2/config.yaml``` by commenting ```--encryption-provider-config=/var/lib/rancher/rke2/server/cred/encryption-config.json" and uncommenting ```--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yam```  
+* modify on every node of the control plane the file ```/etc/rancher/rke2/config.yaml``` by commenting ```--encryption-provider-config=/var/lib/rancher/rke2/server/cred/encryption-config.json``` and uncommenting ```--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml```  
 
 * run the following command on every node of the control plane:
 ```
