@@ -187,7 +187,7 @@ resources:
       - identity: {}    
 ```
 
-* ```/var/lib/rancher/rke2/manifests/vault-kms-provider.yaml```: see [DaemonSet file here](https://github.com/Trousseau-io/trousseau/blob/main/scripts/rke2/vault-kms-provider.yaml)
+* ```/var/lib/rancher/rke2/server/manifests/vault-kms-provider.yaml```: see [DaemonSet file here](https://github.com/Trousseau-io/trousseau/blob/main/scripts/rke2/vault-kms-provider.yaml)
 
 * run the following command line for this first control plane/master/server node:
 ```
