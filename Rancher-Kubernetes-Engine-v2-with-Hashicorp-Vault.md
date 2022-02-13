@@ -128,10 +128,9 @@ Here are the content for each files:
 
 ```
 # server: https://<address>:9345    #to edit/uncomment for second and third control plane node
-# token: <rke2_server_token>             #to edit/uncomment for second and third control plane node
+# token: <rke2_server_token>        #to edit/uncomment for second and third control plane node
 kube-apiserver-arg:
-  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/encryption-config.json"
-#  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml" 
+  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml" 
 kube-apiserver-extra-mount:
   - "/opt/vault-kms:/opt/vault-kms"
 ```
@@ -146,32 +145,6 @@ vault:
   token: <vault_token>
 ```
 
-* ```/opt/vault-kms/encryption_config.yaml```
-```
-kind: EncryptionConfiguration
-apiVersion: apiserver.config.k8s.io/v1
-resources:
-  - resources:
-      - secrets
-    providers:
-      - kms:
-          name: vaultprovider
-          endpoint: unix:///opt/vault-kms/vaultkms.socket
-          cachesize: 1000
-      - identity: {}
-```
-
-* ```/var/lib/rancher/rke2/server/cred/encryption-config.json```:
-```
-apiVersion: apiserver.config.k8s.io/v1
-kind: EncryptionConfiguration
-resources:
-  - resources:
-    - secrets
-    providers:
-    - identity: {}
-```
-
 * ```/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml```:
 ```
 kind: EncryptionConfiguration
@@ -180,11 +153,12 @@ resources:
   - resources:
       - secrets
     providers:
-      - kms:
-          name: vaultprovider
-          endpoint: unix:///opt/vault-kms/vaultkms.socket
-          cachesize: 1000
-      - identity: {}    
+      - identity: {}
+#      - kms:
+#          name: vaultprovider
+#          endpoint: unix:///opt/vault-kms/vaultkms.socket
+#          cachesize: 1000
+#      - identity: {} 
 ```
 
 * ```/var/lib/rancher/rke2/server/manifests/vault-kms-provider.yaml```: see [DaemonSet file here](https://github.com/Trousseau-io/trousseau/blob/main/scripts/rke2/vault-kms-provider.yaml)
