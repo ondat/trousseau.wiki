@@ -110,17 +110,15 @@ The best course of actions is to:
 ├── opt
 │   └── vault-kms
 │       ├── config.yaml
-│       └── encryption_config.yaml
 └── var
     └── lib
         └── rancher
             └── rke2
                 └── server
                     ├── cred
-                    │   ├── encryption-config.json
                     │   └── vault-kms-encryption-config.yaml
                     └── manifests
-                        └── vault-kms-provider.yaml
+                        └── trousseau-hcvault.yaml
 ```
 
 Here are the content for each files:
@@ -161,7 +159,7 @@ resources:
 #      - identity: {} 
 ```
 
-* ```/var/lib/rancher/rke2/server/manifests/vault-kms-provider.yaml```: see [DaemonSet file here](https://github.com/Trousseau-io/trousseau/blob/main/scripts/rke2/vault-kms-provider.yaml)
+* ```/var/lib/rancher/rke2/server/manifests/trousseau-hcvault.yaml```: see [DaemonSet file here](https://github.com/Trousseau-io/trousseau/blob/main/scripts/rke2/vault-kms-provider.yaml)
 
 * run the following command line for this first control plane/master/server node:
 ```
@@ -180,8 +178,7 @@ systemctl enable --now rke2-server.service
 server: https://myfirstnode:9345         #to edit/uncomment for second and third control plane node
 token: <rke2_server_token>             #to edit/uncomment for second and third control plane node
 kube-apiserver-arg:
-  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/encryption-config.json"
-#  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml" 
+  - "--encryption-provider-config=/var/lib/rancher/rke2/server/cred/vault-kms-encryption-config.yaml" 
 kube-apiserver-extra-mount:
   - "/opt/vault-kms:/opt/vault-kms"
 ```
