@@ -91,7 +91,7 @@ Success! Data written to: transit/keys/vault-kms-demo
 **The following steps needs to be executed on every node part of the control plane; usually one master node in dev/test environment, 3 in production environment.**
 
 The Trousseau KMS Vault provider plugin needs to be set as a Pod starting along with the kube-apimanager.  
-To do so, the ```vault-kms-provider.yaml``` configuration file from ```scripts/k8s``` can be used as a template and should be added to every nodes part of the control plane within the directory ```/etc/kubernetes/manifests/```.   
+To do so, the ```vault-kms-provider.yaml``` configuration file from ```scripts/generic``` can be used as a template and should be added to every nodes part of the control plane within the directory ```/etc/kubernetes/manifests/```.   
 
 **Note that only the image version and the Vault namespace are open for changes to match your enviroment and everything else is at your own risks.**
 
