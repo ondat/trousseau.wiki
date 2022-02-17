@@ -1,4 +1,5 @@
 ## Welcome to the Trousseau wiki!
+![](https://github.com/ondat/trousseau/blob/main/assets/logo-horizontal.png)
 
 The current wiki pages offer guidance to install and use Trousseau on the following platforms:
 
