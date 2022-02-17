@@ -15,4 +15,4 @@ Here is the quote from the Kubernetes project defining the overall process that 
 
 ## Trousseau workflow overview
 
-![trousseau_overview](https://raw.githubusercontent.com/Trousseau-io/trousseau/main/assets/trousseau_overview.png)
+![trousseau_overview](https://github.com/ondat/trousseau/blob/main/assets/Ondat%20Diagram-w-all.png)
