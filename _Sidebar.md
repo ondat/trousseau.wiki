@@ -1,3 +1,5 @@
+[Home](https://github.com/ondat/trousseau/wiki)
+
 About 
 * [Release notes](https://github.com/ondat/trousseau/releases)
 * [Legal notice](https://github.com/ondat/trousseau/blob/main/LICENSE)
