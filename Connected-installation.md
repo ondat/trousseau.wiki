@@ -169,7 +169,7 @@ data:
 kubectl apply -f vault-configmap.yaml
 ```
 
-* Deploy Trousseau custom DaemonSet (except for RKE2)
+* Deploy Trousseau custom DaemonSet (except for [RKE2](https://github.com/ondat/trousseau/wiki/Connected-installation#rke2))
 trousseau-daemonset.yaml:
 ```YAML
 ---
