@@ -1,4 +1,3 @@
-# Connected installation 
 
 ## Requirements
 - an access to the internet (direct or via a proxy)
