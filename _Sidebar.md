@@ -14,7 +14,7 @@ How to use
   * Disconnected requirements
   * [Installation](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#installation)
   * Building from sources
-* Archives
+* Deprecated ⚠️ 
   * [Generic k8s with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Generic-k8s-with-HashiCorp-Vault)
   * [RKE with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Rancher-Kubernetes-Engine-with-Hashicorp-Vault)
   * [RKE2 with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Rancher-Kubernetes-Engine-v2-with-Hashicorp-Vault)
