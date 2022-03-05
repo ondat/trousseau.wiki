@@ -6,7 +6,7 @@ About
 
 How it works
 * [Architecture](https://github.com/ondat/trousseau/wiki/Architecture)
-  * Concepts
+  * [Concepts](https://github.com/ondat/trousseau/wiki/Architecture#concepts)
     * [Kubernetes Secrets](https://github.com/ondat/trousseau/wiki/Architecture#kubernetes-secrets)
     * [KMS or Key Management Service](https://github.com/ondat/trousseau/wiki/Architecture#kms-or-key-management-service)
     * [Zero trust security model](https://github.com/ondat/trousseau/wiki/Architecture#zero-trust-security-model)
