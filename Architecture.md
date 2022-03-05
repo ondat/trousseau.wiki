@@ -68,12 +68,16 @@ The development language has been chosen based on the ecosystem in which Kuberne
 To provide the maximum flexibility when being integrated within an end-to-end DevOps journey, using a native Kubernetes API approach allows to reduce the next to call for custom API or run extra CLI tooling in runners.  
 As an extra benefit, this will reduce the need for a DevOps team to learn new niche skills and have a clear separation of duties with the Security team. 
 
-Based on the above, Trousseau is leveraging the native [Kubernetes KMS provider](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/) framework to secure secrets with a remote KMS while still being safe locally within the Kubernetes *etcd*. 
+To support the above, Trousseau is leveraging the native [Kubernetes KMS provider](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/) framework to secure secrets with a remote KMS while still being safe locally within the Kubernetes *etcd* by acting as a KMS broker between the DevOps team, the ```kube-apiserver``` and the remote KMS. 
 
 ### KMS providers
 Trousseau aims to provide support for multiple KMS providers. As per version 1.1.0 of Trousseau, the following KMS providers are supported:
 
-- HashiCorp Vault Community and Enterprise edition 
+| KMS Provider | Version | Status | 
+|--------------|---------|--------|
+| HashiCorp Vault (Community & Enterprise) | 1.9.3 | ✅ |
+| HashiCorp Cloud Vault Enterprise | n/a | ✅ |
+
 
 
 
