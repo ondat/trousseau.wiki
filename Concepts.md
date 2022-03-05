@@ -1,5 +1,3 @@
-# Concepts 
-
 ## Kubernetes Secrets 
 
 ### What is a Kubernetes Secrets
