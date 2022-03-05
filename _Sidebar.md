@@ -5,13 +5,13 @@ About
 * [Legal notice](https://github.com/ondat/trousseau/blob/main/LICENSE)
 
 How it works
-* [Architecture](https://github.com/ondat/trousseau/wiki/Architecture)
-  * [Concepts](https://github.com/ondat/trousseau/wiki/Architecture#concepts)
-    * [Kubernetes Secrets](https://github.com/ondat/trousseau/wiki/Architecture#kubernetes-secrets)
-    * [KMS or Key Management Service](https://github.com/ondat/trousseau/wiki/Architecture#kms-or-key-management-service)
-    * [Zero trust security model](https://github.com/ondat/trousseau/wiki/Architecture#zero-trust-security-model)
-  * [Trousseau](https://github.com/ondat/trousseau/wiki/Architecture#trousseau)
-    * Design principles
+* Architecture
+  * [Concepts](https://github.com/ondat/trousseau/wiki/Concepts)
+    * [Kubernetes Secrets](https://github.com/ondat/trousseau/wiki/Concepts#kubernetes-secrets)
+    * [KMS or Key Management Service](https://github.com/ondat/trousseau/wiki/Concepts#kms-or-key-management-service)
+    * [Zero trust security model](https://github.com/ondat/trousseau/wiki/Concepts#zero-trust-security-model)
+  * [Trousseau](https://github.com/ondat/trousseau/wiki/Trousseau)
+    * [Design principles](https://github.com/ondat/trousseau/wiki/Trousseau#design-principles)
     * Workflow 
 
 How to use 
