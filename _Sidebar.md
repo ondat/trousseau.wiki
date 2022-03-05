@@ -8,9 +8,12 @@ How it works
 * [Architecture](https://github.com/ondat/trousseau/wiki/Architecture-Overview)
 
 How to use 
-* [Connected installation](https://github.com/ondat/trousseau/wiki/Connected-installation)
-* Disconnected installation
-* Building from sources
+* [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault)
+  * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#overview) 
+  * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#requirements)
+  * Disconnected requirements
+  * [Installation](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#installation)
+  * Building from sources
 * Archives
   * [Generic k8s with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Generic-k8s-with-HashiCorp-Vault)
   * [RKE with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Rancher-Kubernetes-Engine-with-Hashicorp-Vault)
