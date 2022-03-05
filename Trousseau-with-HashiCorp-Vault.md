@@ -7,13 +7,12 @@ The following workflow shows the installation steps and owners:
 
 | # | Activity |Responsible Team|
 |-------|----------|----------------|
-| 1 | Create a Kubernetes ServicesAccount | ***DevOps***|
-| 2 | HashiCorp Vault Kubernetes Authentication & Transit engine | ***DevOps*** & ***Security***|
-| 3 | Create a Vault secret, policy and role for Trousseau | ***DevOps*** & ***Security***|
-| 4 | Create a Kubernetes ConfigMap for Trousseau | ***DevOps***|
-| 5 | Deploy the Trousseau DaemonSet | ***DevOps***|
-| 6 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
-| 7 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
+| 1 | [Create a Kubernetes ServicesAccount](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#create-a-kubernetes-serviceaccount-devops-team) | ***DevOps***|
+| 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***DevOps*** & ***Security***|
+| 3 | Create a Kubernetes ConfigMap for Trousseau | ***DevOps***|
+| 4 | Deploy the Trousseau DaemonSet | ***DevOps***|
+| 5 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
+| 6 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
 
 ## Requirements (DevOps & Security Teams)
 
@@ -150,7 +149,7 @@ HA Enabled      false
 
 ## Installation
 
-This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io```.
+This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io``` using the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest).
 
 ### Create a Kubernetes ServiceAccount (DevOps Team)
 
@@ -190,7 +189,7 @@ vault secrets enable transit
 vault write -f transit/keys/trousseau-kms-vault
 ```
 
-* Enable HashiCorp Vault Kubernetes Auth method (Security team)
+* Enable HashiCorp Vault policy to access a key-value store for Trousseau (Security team)
 ```
 vault policy write trousseau-kv-ro - <<EOF
 path "secret/data/trousseau/*" {
@@ -199,7 +198,7 @@ path "secret/data/trousseau/*" {
 EOF
 ```
 
-* Inject Trousseau configuration parameters in Vault (Security team)
+* Inject Trousseau configuration parameters within HashiCorp Vault key-value store (Security team)
 ```
 vault kv put /secret/trousseau/config transitkeyname=trousseau-kms-vault \
 vaultaddress=$VAULT_ADDR vaulttoken=$VAULT_TOKEN \
@@ -208,7 +207,7 @@ vaultaddress=$VAULT_ADDR vaulttoken=$VAULT_TOKEN \
 
 ***Note: the $VAULT_TOKEN in this example will be the root token as per the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest). In production-grade environment a dedicated Vault token for Trousseau should be created and used in the above configuration.*** 
 
-* Configure Kubernetes auth in Vault (DevOps & Security team)
+* Configure Kubernetes Auth method in HashiCorp Vault (DevOps & Security team)
 ```
 export VAULT_SA_NAME=$(kubectl -n kube-system get sa vault-auth \
     --output jsonpath="{.secrets[*]['name']}")
@@ -225,8 +224,8 @@ export SA_CA_CRT=$(kubectl -n kube-system config view --raw --minify --flatten \
 export K8S_HOST=$(kubectl config view --raw --minify --flatten \
     --output 'jsonpath={.clusters[].cluster.server}')
 ```
-**NOTE**: the ```K8S_HOST``` might return "https://127.0.0.1:6443" resulting to a failure when Vault will dialback to the Kubernetes cluster to do an API call for ```tokenreviews```.
-If this is the case, export manually the external IP/FQDN (like ```export K8S_HOST=192.168.1.110``` giving access to your clusters from an external resource (like the Vault server). 
+**NOTE**: the ```K8S_HOST``` might return ```https://127.0.0.1:6443``` resulting to a failure when Vault will dialback to the Kubernetes cluster to do an API call for the ```tokenreviews```.   
+Export manually the external IP/FQDN (like ```export K8S_HOST=https://tdevk8s-01.trousseau.io:6443``` giving access to your clusters API server from an external resource (like the Vault server). 
 
 ```
 vault auth enable kubernetes
@@ -242,6 +241,7 @@ vault write auth/kubernetes/role/trousseau \
         ttl=24h
 ```
 
+###
 * Create a Trousseau's ConfigMap vault-configmap.yaml:
 ```YAML
 ---
