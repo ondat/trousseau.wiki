@@ -11,7 +11,7 @@ How to use
 * [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault)
   * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#overview) 
   * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#requirements)
-  * Disconnected requirements
+  * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#disconnected-requirements)
   * [Installation](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#installation)
   * Building from sources
 * Deprecated ⚠️ 
