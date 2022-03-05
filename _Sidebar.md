@@ -5,7 +5,14 @@ About
 * [Legal notice](https://github.com/ondat/trousseau/blob/main/LICENSE)
 
 How it works
-* [Architecture](https://github.com/ondat/trousseau/wiki/Architecture-Overview)
+* [Architecture](https://github.com/ondat/trousseau/wiki/Architecture)
+  * Concepts
+    * [Kubernetes Secrets](https://github.com/ondat/trousseau/wiki/Architecture#kubernetes-secrets)
+    * [KMS or Key Management Service](https://github.com/ondat/trousseau/wiki/Architecture#kms-or-key-management-service)
+    * [Zero trust security model](https://github.com/ondat/trousseau/wiki/Architecture#zero-trust-security-model)
+  * [Trousseau](https://github.com/ondat/trousseau/wiki/Architecture#trousseau)
+    * Design principles
+    * Workflow 
 
 How to use 
 * [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault)
