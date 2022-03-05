@@ -241,7 +241,7 @@ vault write auth/kubernetes/role/trousseau \
         ttl=24h
 ```
 
-### Create a Trousseau Kubernetes ConfigMap
+### Create a Trousseau Kubernetes ConfigMap (DevOps Team)
 
 * Create Trousseau's ConfigMap file ```vault-configmap.yaml```
 ```YAML
@@ -290,7 +290,7 @@ data:
 kubectl apply -f vault-configmap.yaml
 ```
 
-### Deploy Trousseau DaemonSet 
+### Deploy Trousseau DaemonSet (DevOps Team)
 
 * Deploy Trousseau custom DaemonSet (except for [RKE2](https://github.com/ondat/trousseau/wiki/Connected-installation#rke2))
 trousseau-daemonset.yaml:
@@ -408,6 +408,12 @@ spec:
 kubectl get pod -n kube-system
 ```
 
+### Enable Trousseau KMS provider in kube-apiserver (DevOps)
+This part is specific to the Kubernetes distribution being used. 
+
+
+### Generic 
+
 * Create the KMS provider plugin EncryptionConfiguration file
 ```
 ---
@@ -426,9 +432,6 @@ resources:
 
 * Reconfigure the ```kube-apiserver``` to target the ```EncryptionConfiguration``` file 
 * Restart the ```kube-apiserver```
-
-## kube-apiserver
-This part is specific to the Kubernetes distribution being used. 
 
 ### RKE2
 
