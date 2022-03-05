@@ -24,9 +24,52 @@ The following workflow shows the installation steps and owners:
 - ```kubectl``` on an host machine with access to Kubernetes
 - ```vault``` CLI an host machine with access to the HashiCorp Vault instance
 
-This guide assumes the API Vault address is tdevhvc-01.trousseau.io using a Virtual Machine.
+## Disconnected requirements
+Performing a disconnected deployment, the container image will need to be mirrored within the organization container registry. Here is an example using a Google Cloud Platform private container registry:
+
+```
+docker pull ghcr.io/ondat/trousseau:v1.1.0
+docker pull vault:1.9.4
+docker tag ghcr.io/ondat/trousseau:v1.1.0 us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
+docker tag vault:1.9.4 us-central1-docker.pkg.dev/shaped-complex-318513/vault/vault:1.9.4
+docker push us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
+docker push us-central1-docker.pkg.dev/shaped-complex-318513/vault/vault:1.9.4
+```
+
+During the installation steps, a DaemonSet will be used to deploy Trousseau on Kubernetes. Along with other paramters, the DaemonSet defines what container images are required and where to get them via the paramters ```image:```. 
+
+Based on the above push of the images within a local container image registry, edit the followings in the DaemonSet to target local container image registry:
+
+Original for connect installation:
+```YAML
+      initContainers:
+        - name: vault-agent
+          image: vault
+```
+
+```YAML
+      containers:
+        - name: vault-kms-provider
+          image: ghcr.io/ondat/trousseau:v1.1.0
+```
+
+Modified for disconnected installation:
+```YAML
+      initContainers:
+        - name: vault-agent
+          image: us-central1-docker.pkg.dev/shaped-complex-318513/vault/vault:1.9.4
+```
+
+```YAML
+      containers:
+        - name: vault-kms-provider
+          image: us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
+```
 
 ## Installation
+
+This guide assumes the API Vault address is tdevhvc-01.trousseau.io using a Virtual Machine.
+
 
 * Start a Vault instance on the VM using ```screen```
 ```
