@@ -20,8 +20,8 @@ The following workflow shows the installation steps and owners:
 
 ### Generic
 - an internet access or follow the disconnected requirements
-- ```kubectl``` CLI on an host machine with access to Kubernetes
-- ```vault``` CLI an host machine with access to the HashiCorp Vault instance
+- ```kubectl``` CLI on an bastion host with access to Kubernetes
+- ```vault``` CLI an bastion host with access to the HashiCorp Vault instance
 
 ### Test environment
 - a working Kubernetes cluster with 1 control plane node & 1 worker node
@@ -75,22 +75,64 @@ Modified for disconnected installation:
           image: us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
 ```
 
-## Installation
+## HashiCorp Vault dev/test
+This step provide the DevOps team with a dev/test HashiCorp Vault Community to validate the end-to-end native and secure Kubernetes Secret management with Trousseau. 
 
-This guide assumes the API Vault address is tdevhvc-01.trousseau.io using a Virtual Machine.
+Note: skip this step if the target is a production-grade environment and contact the Security Team. 
 
 * Start a Vault instance on the VM using ```screen```
 ```
 screen
-vault server -dev -dev-root-token-id root -dev-listen-address 0.0.0.0:8200
+vault server -dev -dev-listen-address 0.0.0.0:8200
 ``` 
+
+* Output of the console from starting HashiCorp Vault
+```
+2022-03-05T10:35:10.760Z [INFO]  core.cluster-listener.tcp: starting listener: listener_address=0.0.0.0:8201
+2022-03-05T10:35:10.760Z [INFO]  core.cluster-listener: serving cluster requests: cluster_listen_address=[::]:8201
+2022-03-05T10:35:10.760Z [INFO]  core: post-unseal setup starting
+2022-03-05T10:35:10.761Z [INFO]  core: loaded wrapping token key
+2022-03-05T10:35:10.761Z [INFO]  core: successfully setup plugin catalog: plugin-directory="\"\""
+2022-03-05T10:35:10.762Z [INFO]  core: successfully mounted backend: type=system path=sys/
+2022-03-05T10:35:10.762Z [INFO]  core: successfully mounted backend: type=identity path=identity/
+2022-03-05T10:35:10.762Z [INFO]  core: successfully mounted backend: type=cubbyhole path=cubbyhole/
+2022-03-05T10:35:10.765Z [INFO]  core: successfully enabled credential backend: type=token path=token/
+2022-03-05T10:35:10.765Z [INFO]  rollback: starting rollback manager
+2022-03-05T10:35:10.765Z [INFO]  core: restoring leases
+2022-03-05T10:35:10.765Z [INFO]  expiration: lease restore complete
+2022-03-05T10:35:10.765Z [INFO]  identity: entities restored
+2022-03-05T10:35:10.765Z [INFO]  identity: groups restored
+2022-03-05T10:35:10.766Z [INFO]  core: post-unseal setup complete
+2022-03-05T10:35:10.766Z [INFO]  core: vault is unsealed
+2022-03-05T10:35:10.769Z [INFO]  core: successful mount: namespace="\"\"" path=secret/ type=kv
+2022-03-05T10:35:10.779Z [INFO]  secrets.kv.kv_42530b65: collecting keys to upgrade
+2022-03-05T10:35:10.779Z [INFO]  secrets.kv.kv_42530b65: done collecting keys: num_keys=1
+2022-03-05T10:35:10.779Z [INFO]  secrets.kv.kv_42530b65: upgrading keys finished
+WARNING! dev mode is enabled! In this mode, Vault runs entirely in-memory
+and starts unsealed with a single unseal key. The root token is already
+authenticated to the CLI, so you can immediately begin using Vault.
+
+You may need to set the following environment variable:
+
+    $ export VAULT_ADDR='http://0.0.0.0:8200'
+
+The unseal key and root token are displayed below in case you want to
+seal/unseal the Vault or re-authenticate.
+
+Unseal Key: 2c8NWfkyJg+J5Xg8xauuqlFVIM9XVI/R+/IG/YaBcEs=
+Root Token: s.4IAk5slZxawzJFBcKhzWM2eP
+
+Development mode should NOT be used in production installations!
+```
+
 * Verify the access from the admin host 
 ```
 export VAULT_ADDR=http://tdevhvc-01.trousseau.io:8200
-export VAULT_TOKEN=s.tgp6WW9klulUKmpg0TLlEuA5
+export VAULT_TOKEN=s.4IAk5slZxawzJFBcKhzWM2eP
 vault status 
 ```
-* Output should be similar to:
+
+* Output of the console:
 ```
 Key             Value
 ---             -----
@@ -105,6 +147,11 @@ Cluster Name    vault-cluster-caa9ea4c
 Cluster ID      701cb42f-adfc-52aa-2a5a-53776fed0138
 HA Enabled      false
 ```
+
+
+## Installation
+
+This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io```.
 
 * Enable and configure a Transit engine
 ```
