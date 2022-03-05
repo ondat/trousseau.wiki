@@ -8,13 +8,12 @@ The following workflow shows the installation steps and owners:
 | # | Activity |Responsible Team|
 |-------|----------|----------------|
 | 1 | Create a Kubernetes ServicesAccount | ***DevOps***|
-| 2 | Enable and configure Vault Kubernetes Authentication with a ServicesAccount | ***DevOps*** & ***Security***|
+| 2 | HashiCorp Vault Kubernetes Authentication & Transit engine | ***DevOps*** & ***Security***|
 | 3 | Create a Vault secret, policy and role for Trousseau | ***DevOps*** & ***Security***|
-| 4 | Enable and configure Vault Transit engine | ***Security***|
-| 5 | Create a Kubernetes ConfigMap for Trousseau | ***DevOps***|
-| 6 | Deploy the Trousseau DaemonSet | ***DevOps***|
-| 7 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
-| 8 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
+| 4 | Create a Kubernetes ConfigMap for Trousseau | ***DevOps***|
+| 5 | Deploy the Trousseau DaemonSet | ***DevOps***|
+| 6 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
+| 7 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
 
 ## Requirements (DevOps & Security Teams)
 
@@ -75,7 +74,7 @@ Modified for disconnected installation:
           image: us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
 ```
 
-## HashiCorp Vault dev/test
+## HashiCorp Vault dev/test (DevOps Team)
 This step provide the DevOps team with a dev/test HashiCorp Vault Community to validate the end-to-end native and secure Kubernetes Secret management with Trousseau. 
 
 Note: skip this step if the target is a production-grade environment and contact the Security Team. 
@@ -153,17 +152,14 @@ HA Enabled      false
 
 This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io```.
 
-* Enable and configure a Transit engine
-```
-vault secrets enable transit
-vault write -f transit/keys/trousseau-kms-vault
-```
+### Create a Kubernetes ServiceAccount (DevOps Team)
 
-* Create ServiceAccount using the following manifest and commands:
+* Create ServiceAccount
 ```
 kubectl -n kube-system create serviceaccount vault-auth
 ```
-vault-auth-serviceaccount.yaml:
+
+* Create the ServiceAccount config file ```vault-auth-serviceaccount.yaml```
 ```YAML
 ---
 apiVersion: rbac.authorization.k8s.io/v1
@@ -181,11 +177,20 @@ subjects:
   namespace: kube-system
 ``` 
 
+* Apply the ServiceAccount config file ```vault-auth-serviceaccount.yaml```
 ```
 kubectl apply -f vault-auth-serviceaccount.yaml
 ```
 
-* Enable Kubernetes auth in Vault
+### HashiCorp Vault Kubernetes Authentication & Transit engine (DevOps & Security team)
+
+* Enable and configure a Transit engine (Security team)
+```
+vault secrets enable transit
+vault write -f transit/keys/trousseau-kms-vault
+```
+
+* Enable HashiCorp Vault Kubernetes Auth method (Security team)
 ```
 vault policy write trousseau-kv-ro - <<EOF
 path "secret/data/trousseau/*" {
@@ -193,14 +198,17 @@ path "secret/data/trousseau/*" {
 }
 EOF
 ```
-* Inject Trousseau configuration parameters in Vault
+
+* Inject Trousseau configuration parameters in Vault (Security team)
 ```
 vault kv put /secret/trousseau/config transitkeyname=trousseau-kms-vault \
 vaultaddress=$VAULT_ADDR vaulttoken=$VAULT_TOKEN \
  ttl=30s
 ```
 
-* Configure Kubernetes auth in Vault 
+***Note: the $VAULT_TOKEN in this example will be the root token as per the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest). In production-grade environment a dedicated Vault token for Trousseau should be created and used in the above configuration.*** 
+
+* Configure Kubernetes auth in Vault (DevOps & Security team)
 ```
 export VAULT_SA_NAME=$(kubectl -n kube-system get sa vault-auth \
     --output jsonpath="{.secrets[*]['name']}")
