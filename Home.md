@@ -20,11 +20,13 @@ Trousseau is designed to connect the Kubernetes *kube-apiserver* with a remote K
 
 ## What does Trousseau solve?
 By using Trousseau, the user will address the following flaws:
+* Ensure a Zero Trust environment
 * Kubernetes Secrets are insecure by design as the payload saved in *etcd* is encoded in base64. Anyone having access to kubectl and the related namespace can read the content of the secrets. 
 * Third party solutions includes the usage of additional skill and tools slowing down adoption and integration within existing pipeline or GitOps practices.
 * Third party solutions are not providing support for native Kubernetes Secret API object usage which is used by low level and critical components of Kubernetes like controllers, CNI, CSI, ...
 
 ## What are Trousseau's design principles?
+* zero trust security model
 * security, security, security!
 * develop in Go
 * respectful of Kubernetes KMS provider framework and Secret API objects
