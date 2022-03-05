@@ -16,18 +16,24 @@ The following workflow shows the installation steps and owners:
 | 7 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
 | 8 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
 
-## Requirements
-- an access to the internet or follow the disconnected requirements
-- a working Kubernetes cluster with at least
-  - for testing; 1 control plane node (and 1 worker node)
-  - for production; 3 control plane nodes (and 1 worker node)
-- a HashiCorp Vault instance, Community or Enterprise edition
-  - deployed within a Kubernetes (not the same one as Trousseau) 
-  - outside of Kubernetes (working with VM and Cloud instances)
+## Requirements (DevOps & Security Teams)
+
+### Generic
+- an internet access or follow the disconnected requirements
 - ```kubectl``` CLI on an host machine with access to Kubernetes
 - ```vault``` CLI an host machine with access to the HashiCorp Vault instance
 
-## Disconnected requirements
+### Test environment
+- a working Kubernetes cluster with 1 control plane node & 1 worker node
+- a dev/test HashiCorp Vault Community
+  - deployed within a Kubernetes (not the same one as Trousseau to avoid a dependency circle of death) 
+  - outside of Kubernetes as a virtual machine or a [cloud instances](https://cloud.hashicorp.com/)
+
+### Production environment
+- a working Kubernetes cluster with 3 control plane nodes & 1 worker node
+- a production-grade HashiCorp Vault Enterprise deployment 
+
+## Disconnected requirements (DevOps Team)
 Performing a disconnected deployment, the container image will need to be mirrored within the organization container registry. Here is an example using a Google Cloud Platform private container registry:
 
 ```
@@ -72,7 +78,6 @@ Modified for disconnected installation:
 ## Installation
 
 This guide assumes the API Vault address is tdevhvc-01.trousseau.io using a Virtual Machine.
-
 
 * Start a Vault instance on the VM using ```screen```
 ```
