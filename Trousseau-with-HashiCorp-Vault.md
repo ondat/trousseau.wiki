@@ -147,7 +147,7 @@ HA Enabled      false
 ```
 
 
-## Installation
+## Deploying Trousseau
 
 This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io``` using the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest).
 
