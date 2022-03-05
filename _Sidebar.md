@@ -12,6 +12,7 @@ How to use
   * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#overview) 
   * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#requirements)
   * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#disconnected-requirements)
+  * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest)
   * [Installation](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#installation)
   * Building from sources
 * Deprecated ⚠️ 
