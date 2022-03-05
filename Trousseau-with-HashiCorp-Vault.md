@@ -9,7 +9,7 @@ The following workflow shows the installation steps and owners:
 |-------|----------|----------------|
 | 1 | [Create a Kubernetes ServicesAccount](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#create-a-kubernetes-serviceaccount-devops-team) | ***DevOps***|
 | 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***DevOps*** & ***Security***|
-| 3 | Create a Kubernetes ConfigMap for Trousseau | ***DevOps***|
+| 3 | Create a Trousseau Kubernetes ConfigMap | ***DevOps***|
 | 4 | Deploy the Trousseau DaemonSet | ***DevOps***|
 | 5 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
 | 6 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
@@ -241,8 +241,9 @@ vault write auth/kubernetes/role/trousseau \
         ttl=24h
 ```
 
-###
-* Create a Trousseau's ConfigMap vault-configmap.yaml:
+### Create a Trousseau Kubernetes ConfigMap
+
+* Create Trousseau's ConfigMap file ```vault-configmap.yaml```
 ```YAML
 ---
 apiVersion: v1
@@ -284,9 +285,12 @@ data:
     }
 ```
 
+* Apply Trousseau's ConfigMap file ```vault-configmap.yaml```
 ```
 kubectl apply -f vault-configmap.yaml
 ```
+
+### Deploy Trousseau DaemonSet 
 
 * Deploy Trousseau custom DaemonSet (except for [RKE2](https://github.com/ondat/trousseau/wiki/Connected-installation#rke2))
 trousseau-daemonset.yaml:
