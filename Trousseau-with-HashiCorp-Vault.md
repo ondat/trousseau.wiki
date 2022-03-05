@@ -14,14 +14,14 @@ The following workflow shows the installation steps and owners:
 - Replace existing Kubernetes secrets with encrypted ones using Trousseau - ***Kubernetes team***
 
 ## Requirements
-- an access to the internet (direct or via a proxy)
+- an access to the internet or follow the disconnected requirements
 - a working Kubernetes cluster with at least
   - for testing; 1 control plane node (and 1 worker node)
   - for production; 3 control plane nodes (and 1 worker node)
 - a HashiCorp Vault instance, Community or Enterprise edition
   - deployed within a Kubernetes (not the same one as Trousseau) 
   - outside of Kubernetes (working with VM and Cloud instances)
-- ```kubectl``` on an host machine with access to Kubernetes
+- ```kubectl``` CLI on an host machine with access to Kubernetes
 - ```vault``` CLI an host machine with access to the HashiCorp Vault instance
 
 ## Disconnected requirements
