@@ -1,3 +1,17 @@
+## Overview
+Trousseau installation deploys and maintains its component as container using native Kubernetes API and mechanism along with the standard KMS (Key Management Service) tooling.   
+
+In production-grade environment, a *separation of duties* will most likely be in place dividing the work between a DevOps team in charge of the Kubernetes side while a Security team will be in charge of the KMS one. The installation guide will mention who is doing what with ***Kubernetes team*** and ***Security team*** mark. 
+
+The following workflow shows the installation steps and owners:
+- Create a Kubernetes ServicesAccount - ***Kubernetes team***
+- Enable and configure Vault Kubernetes Authentication with Kubernetes ServicesAccount - ***Security*** & ***Kubernetes team***
+- Create a Vault secret, policy and role for Trousseau - ***Security*** & ***Kubernetes team***
+- Enable and configure Vault Transit engine - ***Security team***
+- Create a Kubernetes ConfigMap for Trousseau - ***Kubernetes team***
+- Deploy the Trousseau DaemonSet - ***Kubernetes team***
+- Enable the Trousseau KMS provider for the ```kube-apiserver```- ***Kubernetes team***
+- Replace existing Kubernetes secrets with encrypted ones using Trousseau - ***Kubernetes team***
 
 ## Requirements
 - an access to the internet (direct or via a proxy)
