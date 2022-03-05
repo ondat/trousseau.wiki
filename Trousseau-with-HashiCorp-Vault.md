@@ -408,7 +408,7 @@ spec:
 kubectl get pod -n kube-system
 ```
 
-### Enable Trousseau KMS provider in kube-apiserver (DevOps)
+### Enable Trousseau KMS provider in kube-apiserver (DevOps Team)
 This part is specific to the Kubernetes distribution being used. 
 
 
