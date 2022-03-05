@@ -9,9 +9,9 @@ The following workflow shows the installation steps and owners:
 |-------|----------|----------------|
 | 1 | [Create a Kubernetes ServicesAccount](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#create-a-kubernetes-serviceaccount-devops-team) | ***DevOps***|
 | 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***DevOps*** & ***Security***|
-| 3 | Create a Trousseau Kubernetes ConfigMap | ***DevOps***|
-| 4 | Deploy the Trousseau DaemonSet | ***DevOps***|
-| 5 | Enable the Trousseau KMS provider for the ```kube-apiserver```| ***DevOps***|
+| 3 | [Create a Trousseau Kubernetes ConfigMap](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#create-a-trousseau-kubernetes-configmap) | ***DevOps***|
+| 4 | [Deploy the Trousseau DaemonSet](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#deploy-trousseau-daemonset) | ***DevOps***|
+| 5 | Enable Trousseau KMS provider in ```kube-apiserver```| ***DevOps***|
 | 6 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
 
 ## Requirements (DevOps & Security Teams)
