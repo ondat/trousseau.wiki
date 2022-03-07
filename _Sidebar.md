@@ -2,6 +2,7 @@
 
 About 
 * [Release notes](https://github.com/ondat/trousseau/releases)
+* [Support Matrix](https://github.com/ondat/trousseau/wiki/Support-Matrix)
 * [Legal notice](https://github.com/ondat/trousseau/blob/main/LICENSE)
 
 How it works
