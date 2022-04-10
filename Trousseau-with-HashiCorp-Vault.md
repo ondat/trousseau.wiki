@@ -149,7 +149,7 @@ HA Enabled      false
 
 ## Deploying Trousseau
 
-This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io``` using the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest).
+This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io``` using the [HashiCorp Vault dev/test deployment](#hashicorp-vault-devtest-devops-team).
 
 ### Create a Kubernetes ServiceAccount (DevOps Team)
 
