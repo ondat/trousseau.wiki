@@ -20,7 +20,7 @@ How to use
   * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#overview) 
   * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#requirements)
   * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#disconnected-requirements)
-  * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest)
+  * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest-devops-team)
   * [Deploying Trousseau](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#deploying-trousseau)
   * Building from sources
 * Deprecated ⚠️ 
