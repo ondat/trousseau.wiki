@@ -205,7 +205,7 @@ vaultaddress=$VAULT_ADDR vaulttoken=$VAULT_TOKEN \
  ttl=30s
 ```
 
-***Note: the $VAULT_TOKEN in this example will be the root token as per the [HashiCorp Vault dev/test deployment](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest). In production-grade environment a dedicated Vault token for Trousseau should be created and used in the above configuration.*** 
+***Note: the $VAULT_TOKEN in this example will be the root token as per the [HashiCorp Vault dev/test deployment](#hashicorp-vault-devtest-devops-team). In production-grade environment a dedicated Vault token for Trousseau should be created and used in the above configuration.*** 
 
 * Configure Kubernetes Auth method in HashiCorp Vault (DevOps & Security team)
 ```
