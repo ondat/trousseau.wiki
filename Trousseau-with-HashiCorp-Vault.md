@@ -7,13 +7,13 @@ The following workflow shows the installation steps and owners:
 
 | # | Activity |Responsible Team|
 |-------|----------|----------------|
-| 1 | [Create a Kubernetes ServicesAccount](#create-a-kubernetes-serviceaccount-devops-team) | ***Kubernetes Admins***|
-| 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***Kubernetes Admins*** & ***Security Admins***|
-| 3 | [Create a Trousseau Kubernetes ConfigMap](#create-a-trousseau-kubernetes-configmap-devops-team) | ***Kubernetes Admins***|
-| 4 | [Deploy the Trousseau DaemonSet](#deploy-trousseau-daemonset-devops-team) | ***Kubernetes Admins***|
-| 5 | [Enable Trousseau KMS provider in ```kube-apiserver```](#enable-trousseau-kms-provider-in-kube-apiserver-devops-team)| ***Kubernetes Admins***|
-| 6 | Create and verify Secret encryption with Trousseau and HashiCorp Vault | ***Kubernetes Admins*** | 
-| 7 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***Kubernetes Admins***|
+| 1 | [Create a Kubernetes ServicesAccount](#create-a-kubernetes-serviceaccount-kubernetes-admins) | ***Kubernetes Admins***|
+| 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](#hashicorp-vault-kubernetes-authentication--transit-engine-kubernetes-admins--security-admins) | ***Kubernetes Admins*** & ***Security Admins***|
+| 3 | [Create a Trousseau Kubernetes ConfigMap](#create-a-trousseau-kubernetes-configmap-kubernetes-admins) | ***Kubernetes Admins***|
+| 4 | [Deploy the Trousseau DaemonSet](#deploy-trousseau-daemonset-kubernetes-admins) | ***Kubernetes Admins***|
+| 5 | [Enable Trousseau KMS provider in ```kube-apiserver```](#enable-trousseau-kms-provider-in-kube-apiserver-kubernetes-admins)| ***Kubernetes Admins***|
+| 6 | [Create and verify Secret encryption with Trousseau and HashiCorp Vault](#create-and-verify-secret-encryption-with-trousseau-and-hashicorp-vault-kubernetes-admins) | ***Kubernetes Admins*** | 
+| 7 | [Replace existing Kubernetes secrets with encrypted ones using Trousseau](#replace-existing-kubernetes-secrets-with-encrypted-ones-using-trousseau-kubernetes-admins) | ***Kubernetes Admins***|
 
 ## Requirements
 
