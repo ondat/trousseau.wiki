@@ -76,7 +76,9 @@ Modified for disconnected installation:
 ## HashiCorp Vault dev/test (DevOps Team)
 This step provide the DevOps team with a dev/test HashiCorp Vault Community to validate the end-to-end native and secure Kubernetes Secret management with Trousseau. 
 
-Note: skip this step if the target is a production-grade environment and contact the Security Team. 
+**Notes:**
+- skip this step if the target is a production-grade environment and contact the Security Team
+- the below example is ephemeral as there is not storage configured - refer to the Vault documentation
 
 * Start a Vault instance on the VM using ```screen```
 ```
@@ -181,33 +183,7 @@ subjects:
 kubectl apply -f vault-auth-serviceaccount.yaml
 ```
 
-### HashiCorp Vault Kubernetes Authentication & Transit engine (DevOps & Security team)
-
-* Enable and configure a Transit engine (Security team)
-```
-vault secrets enable transit
-vault write -f transit/keys/trousseau-kms-vault
-```
-
-* Enable HashiCorp Vault policy to access a key-value store for Trousseau (Security team)
-```
-vault policy write trousseau-kv-ro - <<EOF
-path "secret/data/trousseau/*" {
-    capabilities = ["read", "list"]
-}
-EOF
-```
-
-* Inject Trousseau configuration parameters within HashiCorp Vault key-value store (Security team)
-```
-vault kv put /secret/trousseau/config transitkeyname=trousseau-kms-vault \
-vaultaddress=$VAULT_ADDR vaulttoken=$VAULT_TOKEN \
- ttl=30s
-```
-
-***Note: the $VAULT_TOKEN in this example will be the root token as per the [HashiCorp Vault dev/test deployment](#hashicorp-vault-devtest-devops-team). In production-grade environment a dedicated Vault token for Trousseau should be created and used in the above configuration.*** 
-
-* Configure Kubernetes Auth method in HashiCorp Vault (DevOps & Security team)
+* Gather the Kubernetes ServiceAccount details to configure the Vault Auth for Kubernetes
 ```
 export VAULT_SA_NAME=$(kubectl -n kube-system get sa vault-auth \
     --output jsonpath="{.secrets[*]['name']}")
@@ -224,16 +200,110 @@ export SA_CA_CRT=$(kubectl -n kube-system config view --raw --minify --flatten \
 export K8S_HOST=$(kubectl config view --raw --minify --flatten \
     --output 'jsonpath={.clusters[].cluster.server}')
 ```
-**NOTE**: the ```K8S_HOST``` might return ```https://127.0.0.1:6443``` resulting to a failure when Vault will dialback to the Kubernetes cluster to do an API call for the ```tokenreviews```.   
-Export manually the external IP/FQDN (like ```export K8S_HOST=https://tdevk8s-01.trousseau.io:6443``` giving access to your clusters API server from an external resource (like the Vault server). 
+* Generate the command with the above gathered details
+```
+echo vault write auth/kubernetes/config token_reviewer_jwt="\"$SA_JWT_TOKEN\"" kubernetes_ca_cert="\"$SA_CA_CRT\"" issuer="\"https://kubernetes.default.svc.cluster.local\"" kubernetes_host="\"$K8S_HOST\""
+```
+The expected output from the above ```echo``` is the command to run on the Vault CLI to enable the ServiceAccount to successfuly authenticate with Vault:
+```
+vault write auth/kubernetes/config token_reviewer_jwt="eyJhbGciOiJSUzI1NiIsImtpZCI6ImJoOXRmMk1WaDNTN3R3V1lhZ1ZZTm1DenBXRGR3dXN3ckRuY2prSUxfUDQifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2ViudzjZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJ2YXVsdC1hdXRoLXRva2VuLWhqY2IyIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6InZhdWx0LWF1dGgiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNWFiYjI1Ni1kNjA5LTRiMGUtYmQ4MS00Y2I3N2Q4YTRhOWUiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06dmF1bHQtYXV0aCJ9.kY2U--XAReFmcdUO-aLLiebdDsnyViPdkM3godbJGkaual_SZUIUXhjNv4adyb5UIRXsvfz_-pXR4Qnr3nv4XxGO59DTyGmStl01VTnY9knYdxZ1gh5SpezsJ5kmOy5NcsFumyCzQTpBCJKP6dXDqtGvm4XvH1Cs_f08fS9RhcZW7qRtuG2A7qqi64FayMsJlXW7y0qs_fOP92gmgpSDhTPcTzzD2XX5M_fDwj7Y-yMOSQrbaqd2kRqet9XubqcASaKwU_YWZ2BaIqX0IG3fErP1AXCg8JjEdgGkcJqF4aFU7DUMOM-Yh73FBO8Kc2WiiHGfrPMbazaXEoFOSQSuOg" kubernetes_ca_cert="-----BEGIN CERTIFICATE-----
+MIIBeTCCAR+gAwIBAgJDRPNKBggqhkjOPQQDAjAkMSIwIAYDVQQDDBlya2UyLXNl
+cnZlci1jYUAxNjUxMjUxNjc1MB4XDTIyMDQyOTE3MDExNVoXDTMyMDQyNjE3MDEx
+NVowJDEiMCAGA1UEAwwZcmtlMi1zZXJ2ZXItY2FAMTY1MTI1MTY3NTBZMBMGByqG
+SM49AgEGCCqGSM49AwEHA0IABKi3hk4RAaE117QT8snLG9sFLe4s0OWLOgh+gOIs
+x7WYKi6jp+OWLjs22AbyZV8z29GseRFNGkG6ChH90ANq5oWjQjBAMA4GA1UdDwEB
+/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQp7m1LRyIolZUEKnDm
+uEZvo1GjwzAKBggqhkjOPQQDAgNIADBFAiBq0052efxOPwieUB3T6wA5RkVKVdDd
+ZAPi0FD2284iDQIhAJWPmpj6FixOe7I8kG0vij8rbN0N/+R8CzTrnNZ5Ioit
+-----END CERTIFICATE-----" issuer="https://kubernetes.default.svc.cluster.local" kubernetes_host="https://127.0.0.1:6443"
+```
 
+**NOTES**: 
+* respected the quotes to avoid partial writings of the configuration with Vault 
+* the ```kubernetes_host``` might return ```https://127.0.0.1:6443``` resulting to a failure when Vault will dialback to the Kubernetes cluster to do an API call for the ```tokenreviews```.   
+Export manually the external IP/FQDN Kubernetes API endpoint (like ```export K8S_HOST=https://tdevk8s-01.trousseau.io:6443```. 
+* the ```issuer``` could be different than ```https://kubernetes.default.svc.cluster.local``` when a Kubernetes cluster was set up with a custom ```service-account-issuer``` (see [Kubernetes documentation](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#service-account-token-volume-projection)). The discovery can be done following this [HashiCorp article](https://www.vaultproject.io/docs/auth/kubernetes#discovering-the-service-account-issuer).
+
+### HashiCorp Vault Kubernetes Authentication & Transit engine (DevOps & Security team)
+
+* Enable and configure a Transit engine (Security team)
+```
+vault secrets enable transit
+```
+```
+vault write -f transit/keys/trousseau-kms-vault
+```
+
+* Create a Transit access policy 
+```
+vault policy write trousseau-transit-ro -<<EOF
+path "transit/encrypt/trousseau-kms-vault" {
+   capabilities = [ "update" ]
+}
+path "transit/decrypt/trousseau-kms-vault" {
+   capabilities = [ "update" ]
+}
+EOF
+```
+
+* Create a dedicated Token to access the Transit engine
+```
+vault token create -policy=trousseau-transit-ro
+```
+The output should be similar to:
+```
+Key                  Value
+---                  -----
+token                hvs.CAESILoUyuj8STPYKR4AGhaCJylJbkOkmlXlU8pZukoQKc_bGh4KHGh2cy5vQkpnc2g0RVNFZEpsWTA0SWlSNDBxWDQ
+token_accessor       BBTat50bsupNqAQNLTXXRhr7
+token_duration       768h
+token_renewable      true
+token_policies       ["default" "trousseau-transit-ro"]
+identity_policies    []
+policies             ["default" "trousseau-transit-ro"]
+```
+
+* Export the Token:
+```
+export TROUSSEAU_TOKEN="hvs.CAESILoUyuj8STPYKR4AGhaCJylJbkOkmlXlU8pZukoQKc_bGh4KHGh2cy5vQkpnc2g0RVNFZEpsWTA0SWlSNDBxWDQ"
+```
+
+* Create a key-value policy store for Trousseau 
+```
+vault policy write trousseau-kv-ro - <<EOF
+path "secret/data/trousseau/*" {
+    capabilities = ["read", "list"]
+}
+EOF
+```
+
+* Inject Trousseau configuration parameters within HashiCorp Vault key-value store 
+```
+vault kv put /secret/trousseau/config transitkeyname=trousseau-kms-vault \
+vaultaddress=$VAULT_ADDR vaulttoken=$TROUSSEAU_TOKEN \
+ ttl=30s
+```
+
+* Enable Kubernetes Auth method in HashiCorp Vault
 ```
 vault auth enable kubernetes
-vault write auth/kubernetes/config \
-        token_reviewer_jwt="$SA_JWT_TOKEN" \
-        kubernetes_host="$K8S_HOST" \
-        kubernetes_ca_cert="$SA_CA_CRT" \
-        issuer="https://kubernetes.default.svc.cluster.local"
+```
+* Enable Kubernetes Auth method in HashiCorp Vault **(DevOps & Security team)**
+Use the generate command from 
+```
+vault write auth/kubernetes/config token_reviewer_jwt="eyJhbGciOiJSUzI1NiIsImtpZCI6ImJoOXRmMk1WaDNTN3R3V1lhZ1ZZTm1DenBXRGR3dXN3ckRuY2prSUxfUDQifQ.eyJpc3MiOiJrdWJlcm5ldGVzL3NlcnZpY2VhY2NvdW50Iiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9uYW1lc3BhY2UiOiJrdWJlLXN5c3RlbSIsImt1YmVybmV0ZXMuaW8vc2ViudzjZWFjY291bnQvc2VjcmV0Lm5hbWUiOiJ2YXVsdC1hdXRoLXRva2VuLWhqY2IyIiwia3ViZXJuZXRlcy5pby9zZXJ2aWNlYWNjb3VudC9zZXJ2aWNlLWFjY291bnQubmFtZSI6InZhdWx0LWF1dGgiLCJrdWJlcm5ldGVzLmlvL3NlcnZpY2VhY2NvdW50L3NlcnZpY2UtYWNjb3VudC51aWQiOiJhNWFiYjI1Ni1kNjA5LTRiMGUtYmQ4MS00Y2I3N2Q4YTRhOWUiLCJzdWIiOiJzeXN0ZW06c2VydmljZWFjY291bnQ6a3ViZS1zeXN0ZW06dmF1bHQtYXV0aCJ9.kY2U--XAReFmcdUO-aLLiebdDsnyViPdkM3godbJGkaual_SZUIUXhjNv4adyb5UIRXsvfz_-pXR4Qnr3nv4XxGO59DTyGmStl01VTnY9knYdxZ1gh5SpezsJ5kmOy5NcsFumyCzQTpBCJKP6dXDqtGvm4XvH1Cs_f08fS9RhcZW7qRtuG2A7qqi64FayMsJlXW7y0qs_fOP92gmgpSDhTPcTzzD2XX5M_fDwj7Y-yMOSQrbaqd2kRqet9XubqcASaKwU_YWZ2BaIqX0IG3fErP1AXCg8JjEdgGkcJqF4aFU7DUMOM-Yh73FBO8Kc2WiiHGfrPMbazaXEoFOSQSuOg" kubernetes_ca_cert="-----BEGIN CERTIFICATE-----
+MIIBeTCCAR+gAwIBAgJDRPNKBggqhkjOPQQDAjAkMSIwIAYDVQQDDBlya2UyLXNl
+cnZlci1jYUAxNjUxMjUxNjc1MB4XDTIyMDQyOTE3MDExNVoXDTMyMDQyNjE3MDEx
+NVowJDEiMCAGA1UEAwwZcmtlMi1zZXJ2ZXItY2FAMTY1MTI1MTY3NTBZMBMGByqG
+SM49AgEGCCqGSM49AwEHA0IABKi3hk4RAaE117QT8snLG9sFLe4s0OWLOgh+gOIs
+x7WYKi6jp+OWLjs22AbyZV8z29GseRFNGkG6ChH90ANq5oWjQjBAMA4GA1UdDwEB
+/wQEAwICpDAPBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBQp7m1LRyIolZUEKnDm
+uEZvo1GjwzAKBggqhkjOPQQDAgNIADBFAiBq0052efxOPwieUB3T6wA5RkVKVdDd
+ZAPi0FD2284iDQIhAJWPmpj6FixOe7I8kG0vij8rbN0N/+R8CzTrnNZ5Ioit
+-----END CERTIFICATE-----" issuer="https://kubernetes.default.svc.cluster.local" kubernetes_host="https://tdevk8s-01.trousseau.io:6443" 
+```
+* Create a link between the ServiceAccount, namespace, and policies in Vault
+```
 vault write auth/kubernetes/role/trousseau \
         bound_service_account_names=vault-auth \
         bound_service_account_namespaces=kube-system \
