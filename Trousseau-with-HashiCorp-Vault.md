@@ -7,14 +7,14 @@ The following workflow shows the installation steps and owners:
 
 | # | Activity |Responsible Team|
 |-------|----------|----------------|
-| 1 | [Create a Kubernetes ServicesAccount](#create-a-kubernetes-serviceaccount-devops-team) | ***DevOps***|
-| 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***DevOps*** & ***Security***|
-| 3 | [Create a Trousseau Kubernetes ConfigMap](#create-a-trousseau-kubernetes-configmap-devops-team) | ***DevOps***|
-| 4 | [Deploy the Trousseau DaemonSet](#deploy-trousseau-daemonset-devops-team) | ***DevOps***|
-| 5 | [Enable Trousseau KMS provider in ```kube-apiserver```](#enable-trousseau-kms-provider-in-kube-apiserver-devops-team)| ***DevOps***|
-| 6 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***DevOps***|
+| 1 | [Create a Kubernetes ServicesAccount](#create-a-kubernetes-serviceaccount-devops-team) | ***Kubernetes Admins***|
+| 2 | [HashiCorp Vault Kubernetes Authentication & Transit engine](#hashicorp-vault-kubernetes-authentication--transit-engine-devops--security-team) | ***Kubernetes Admins*** & ***Security Admins***|
+| 3 | [Create a Trousseau Kubernetes ConfigMap](#create-a-trousseau-kubernetes-configmap-devops-team) | ***Kubernetes Admins***|
+| 4 | [Deploy the Trousseau DaemonSet](#deploy-trousseau-daemonset-devops-team) | ***Kubernetes Admins***|
+| 5 | [Enable Trousseau KMS provider in ```kube-apiserver```](#enable-trousseau-kms-provider-in-kube-apiserver-devops-team)| ***Kubernetes Admins***|
+| 6 | Replace existing Kubernetes secrets with encrypted ones using Trousseau | ***Kubernetes Admins***|
 
-## Requirements (DevOps & Security Teams)
+## Requirements
 
 ### Generic
 - an internet access or follow the disconnected requirements
@@ -31,7 +31,7 @@ The following workflow shows the installation steps and owners:
 - a working Kubernetes cluster with 3 control plane nodes & 1 worker node
 - a production-grade HashiCorp Vault Enterprise deployment 
 
-## Disconnected requirements (DevOps Team)
+## Disconnected requirements (Kubernetes Admins)
 Performing a disconnected deployment, the container image will need to be mirrored within the organization container registry. Here is an example using a Google Cloud Platform private container registry:
 
 ```
@@ -73,7 +73,7 @@ Modified for disconnected installation:
           image: us-central1-docker.pkg.dev/shaped-complex-318513/ondat/trousseau:v1.1.0
 ```
 
-## HashiCorp Vault dev/test (DevOps Team)
+## HashiCorp Vault dev/test (Security Admins)
 This step provide the DevOps team with a dev/test HashiCorp Vault Community to validate the end-to-end native and secure Kubernetes Secret management with Trousseau. 
 
 **Notes:**
@@ -153,7 +153,7 @@ HA Enabled      false
 
 This guide assumes the API Vault endpoint is ```tdevhvc-01.trousseau.io``` using the [HashiCorp Vault dev/test deployment](#hashicorp-vault-devtest-devops-team).
 
-### Create a Kubernetes ServiceAccount (DevOps Team)
+### Create a Kubernetes ServiceAccount (Kubernetes Admins)
 
 * Create ServiceAccount
 ```
@@ -224,7 +224,7 @@ ZAPi0FD2284iDQIhAJWPmpj6FixOe7I8kG0vij8rbN0N/+R8CzTrnNZ5Ioit
 Export manually the external IP/FQDN Kubernetes API endpoint (like ```export K8S_HOST=https://tdevk8s-01.trousseau.io:6443```. 
 * the ```issuer``` could be different than ```https://kubernetes.default.svc.cluster.local``` when a Kubernetes cluster was set up with a custom ```service-account-issuer``` (see [Kubernetes documentation](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#service-account-token-volume-projection)). The discovery can be done following this [HashiCorp article](https://www.vaultproject.io/docs/auth/kubernetes#discovering-the-service-account-issuer).
 
-### HashiCorp Vault Kubernetes Authentication & Transit engine (DevOps & Security team)
+### HashiCorp Vault Kubernetes Authentication & Transit engine (Kubernetes Admins & Security Admins)
 
 * Enable and configure a Transit engine (Security team)
 ```
@@ -311,7 +311,7 @@ vault write auth/kubernetes/role/trousseau \
         ttl=24h
 ```
 
-### Create a Trousseau Kubernetes ConfigMap (DevOps Team)
+### Create a Trousseau Kubernetes ConfigMap (Kubernetes Admins)
 
 * Create Trousseau's ConfigMap file ```vault-configmap.yaml```
 ```YAML
@@ -360,7 +360,7 @@ data:
 kubectl apply -f vault-configmap.yaml
 ```
 
-### Deploy Trousseau DaemonSet (DevOps Team)
+### Deploy Trousseau DaemonSet (Kubernetes Admins)
 
 * Deploy Trousseau custom DaemonSet (except for [RKE2](#rke2))
 trousseau-daemonset.yaml:
@@ -478,7 +478,7 @@ spec:
 kubectl get pod -n kube-system
 ```
 
-### Enable Trousseau KMS provider in kube-apiserver (DevOps Team)
+### Enable Trousseau KMS provider in kube-apiserver (Kubernetes Admins)
 This part is specific to the Kubernetes distribution being used. 
 
 
