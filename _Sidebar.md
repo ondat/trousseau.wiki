@@ -22,7 +22,7 @@ How to use
   * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#disconnected-requirements)
   * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest-devops-team)
   * [Deploying Trousseau](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#deploying-trousseau)
-  * Building from sources
+  * [Update Trousseau's dedicated Vault token](https://github.com/ondat/trousseau/wiki/Update-Trousseau's-dedicated-Vault-token)
 * Deprecated ⚠️ 
   * [Generic k8s with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Generic-k8s-with-HashiCorp-Vault)
   * [RKE with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Rancher-Kubernetes-Engine-with-Hashicorp-Vault)
