@@ -413,7 +413,7 @@ spec:
               mountPath: /etc/secrets
       containers:
         - name: vault-kms-provider
-          image: ghcr.io/ondat/trousseau:v1.1.0
+          image: ghcr.io/ondat/trousseau:v1.1.3
           imagePullPolicy: Always
           env:                        
             #- name: VAULT_NAMESPACE    # For Enterprise - set the value for the namespace
@@ -424,7 +424,8 @@ spec:
             - -v=5
             - --config-file-path=/opt/trousseau/config.yaml
             - --listen-addr=unix:///opt/vault-kms/vaultkms.socket                            # [REQUIRED] Version of the key to use
-            - --log-format-json=false
+            - --zap-encoder=json
+            - --v=3
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
