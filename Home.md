@@ -8,7 +8,6 @@
 * [What is Trousseau?](https://github.com/ondat/trousseau/wiki#what-is-trousseau)
 * [What is Trousseau for?](https://github.com/ondat/trousseau/wiki#what-is-trousseau-for)
 * [What does Trousseau solve?](https://github.com/ondat/trousseau/wiki#what-does-trousseau-solve)
-* [Production reference](https://github.com/ondat/trousseau/wiki#production-reference)
 * [What are Trousseau's design principles?](https://github.com/ondat/trousseau/wiki#what-are-trousseaus-design-principles)
 * [How does Trousseau accomplish its goals?](https://github.com/ondat/trousseau/wiki#how-does-trousseau-accomplish-its-goals)
 
@@ -29,10 +28,6 @@ By using Trousseau, the user will address the following flaws:
 * Kubernetes Secrets are insecure by design as the payload saved in *etcd* is encoded in base64. Anyone having access to kubectl and the related namespace can read the content of the secrets. 
 * Third party solutions includes the usage of additional skill and tools slowing down adoption and integration within existing pipeline or GitOps practices.
 * Third party solutions are not providing support for native Kubernetes Secret API object usage which is used by low level and critical components of Kubernetes like controllers, CNI, CSI, ...
-
-## Production references
-The following blog post provides an overview of a production use case for a Hong Kong based Service Provider leveraging Suse, RKE2, HashiCorp Vault and Trousseau to secure their workload hosted for Government agencies:
-* https://www.ondat.io/news/trousseau-open-source-project-made-available-to-add-security-in-kubernetes 
 
 ## What are Trousseau's design principles?
 - zero trust security model
