@@ -17,7 +17,7 @@ How it works
     * Workflow 
 
 How to use 
-* [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment)
+* [Trousseau Deployment](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment)
   * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#overview) 
   * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#requirements)
   * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#disconnected-requirements)
