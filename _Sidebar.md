@@ -17,12 +17,12 @@ How it works
     * Workflow 
 
 How to use 
-* [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault)
-  * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#overview) 
-  * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#requirements)
-  * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#disconnected-requirements)
-  * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#hashicorp-vault-devtest-devops-team)
-  * [Deploying Trousseau](https://github.com/ondat/trousseau/wiki/Trousseau-with-HashiCorp-Vault#deploying-trousseau)
+* [Trousseau with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment)
+  * [Overview](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#overview) 
+  * [Requirements](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#requirements)
+  * [Disconnected requirements](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#disconnected-requirements)
+  * [HashiCorp Vault dev/test](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#hashicorp-vault-devtest-devops-team)
+  * [Deploying Trousseau](https://github.com/ondat/trousseau/wiki/Trousseau-Deployment#deploying-trousseau)
   * [Update Trousseau's dedicated Vault token](https://github.com/ondat/trousseau/wiki/Update-Trousseau's-dedicated-Vault-token)
 * Deprecated ⚠️ 
   * [Generic k8s with HashiCorp Vault](https://github.com/ondat/trousseau/wiki/Generic-k8s-with-HashiCorp-Vault)
