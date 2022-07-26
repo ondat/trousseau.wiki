@@ -1,6 +1,7 @@
 [Home](https://github.com/ondat/trousseau/wiki)
 
 About 
+* [Press](https://github.com/ondat/trousseau/wiki/Medias)
 * [Release notes](https://github.com/ondat/trousseau/releases)
 * [Support Matrix](https://github.com/ondat/trousseau/wiki/Support-Matrix)
 * [Legal notice](https://github.com/ondat/trousseau/blob/main/LICENSE)
