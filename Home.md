@@ -4,11 +4,15 @@
 
 **_The 5-minute read about Trousseau_**
 
+* [About the name](https://github.com/ondat/trousseau/wiki#about-the-name)
 * [What is Trousseau?](https://github.com/ondat/trousseau/wiki#what-is-trousseau)
 * [What is Trousseau for?](https://github.com/ondat/trousseau/wiki#what-is-trousseau-for)
 * [What does Trousseau solve?](https://github.com/ondat/trousseau/wiki#what-does-trousseau-solve)
 * [What are Trousseau's design principles?](https://github.com/ondat/trousseau/wiki#what-are-trousseaus-design-principles)
 * [How does Trousseau accomplish its goals?](https://github.com/ondat/trousseau/wiki#how-does-trousseau-accomplish-its-goals)
+
+## About the name
+The name ***trousseau*** comes from the French language and is usually associated with keys like in ***trousseau de clés*** meaning ***keyring***.
 
 ## What is Trousseau?
 Trousseau is an open-source project leveraging the [Kubernetes Key Management Service (KMS) provider framework](https://kubernetes.io/docs/tasks/administer-cluster/kms-provider/) to secure Secrets within the Kubernetes *etcd* instance using the concept of Transit Key stored within a remote KMS.  
